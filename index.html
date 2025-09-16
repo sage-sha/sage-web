@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang ="en">
+<head>
+    <link rel="stylesheet" href="css/styles.css">
+    <meta charset="UTF-8">
+    <meta name = "viewport" content="width=device-width", initial-scale="1.0">
+    <title>Sage-Works</title>
+</head>
+<body>
+    <div class="page-container">
+        <header>
+            <div class="header-container">
+                <span class="wing">꒰ঌ</span>
+                <h1 class="glow">Sage-Works</h1>
+                <span class="wing">໒꒱</span>
+            </div>
+            <p>A web collection & showcase of my featured developments.</p>
+        </header>
+        <main>
+            <h1>Navigation</h2>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#gallery">✦ Gallery ✦</a></li>
+                    <li><a href="https://github.com/sage-sha" target="_blank">☆ GitHub ☆</a></li>
+                    <li><a href="#about">✦ About Me ✦</a></li>
+                </ul>
+            </nav>
+        </main>
+        <footer>
+            <p>&copy; 2025 Sage S</p>
+            <a href="contact" class="button">Inquiries</a>
+        </footer>
+    </div>
+    <script>
+    const header = document.querySelector("header");
+    const cloudImages = ["assets/vectors/cloud.png", "assets/vectors/cloud2.png"];
+    const maxClouds = 3; // maximum clouds at one time
+    const cloudContainer = document.getElementById("cloud-container");
+
+    function spawnCloud() {
+        const cloud = document.createElement("img");
+        cloud.src = cloudImages[Math.floor(Math.random() * cloudImages.length)];
+        cloud.classList.add("cloud");
+
+        const size = Math.random() * 100 + 80; 
+        cloud.style.width = `${size}px`;
+
+        const top = Math.random() * 25 + 5; 
+        cloud.style.top = `${top}%`;
+
+        const fromLeft = Math.random() > 0.5;
+        const distance = window.innerWidth + size + 100; 
+        cloud.dataset.direction = fromLeft ? "right" : "left";
+
+        const duration = Math.random() * 60 + 60; 
+
+        cloud.style.animation = `bob ${Math.random() * 6 + 4}s ease-in-out infinite`;
+
+        if (fromLeft) {
+            cloud.style.left = `-${size}px`;
+        } else {
+            cloud.style.right = `-${size}px`;
+        }
+
+        header.appendChild(cloud);
+
+        const keyframes = fromLeft
+            ? [{ transform: "translateX(0)" }, { transform: `translateX(${distance}px)` }]
+            : [{ transform: "translateX(0)" }, { transform: `translateX(-${distance}px)` }];
+
+        const anim = cloud.animate(keyframes, {
+            duration: duration * 1000,
+            iterations: 1,
+            easing: "linear"
+        });
+
+        anim.onfinish = () => {
+            cloud.remove();
+        };
+    }
+
+    function startClouds() {
+        setInterval(() => {
+            if (document.querySelectorAll(".cloud").length < maxClouds) {
+                spawnCloud();
+            }
+        }, Math.random() * 4000 + 2000); 
+    }
+
+    startClouds();
+    </script>
+</body>
+</html>
